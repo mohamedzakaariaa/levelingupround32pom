@@ -10,7 +10,7 @@ public class Results {
     private final WebDriver driver;
 
     //Locators
-    private final By ResultLink = null;
+    private  By resultLink = null;
     //    constructor
     public Results(WebDriver driver) {
         this.driver = driver;
@@ -23,7 +23,7 @@ public class Results {
         driver.navigate().to("https://duckduckgo.com/?q="+updatedstring+"&t=h_&ia=web");
     }
     public String getResultUrl(int resultNumber) {
-       By resultLink =  By.xpath("(//a[@data-testid='result-title-a'])[" + resultNumber +"]");
+       resultLink =  By.xpath("(//a[@data-testid='result-title-a'])[" + resultNumber +"]");
         return driver.findElement(resultLink).getAttribute("href");
 
     }
